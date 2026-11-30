@@ -2,6 +2,16 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/register', function () {
+    return view('register_page');
 });
+
+Route::get('/masuk', function () {
+    return view('login_page');
+});
+
+Route::view('/', 'dashboard')->name('dashboard');
+Route::view('/activity', 'activity')->name('activity');
+Route::view('/records', 'records')->name('records');
+Route::view('/assistant', 'assistant')->name('assistant'); 
+Route::view('/user', 'user_flex')->name('user_flex');
