@@ -16,7 +16,7 @@
 
     <div class="min-h-screen flex flex-col lg:flex-row">
 
-        <div class="w-full lg:w-2/5 min-h-[220px] lg:min-h-screen bg-velora-200 flex items-center justify-center border-r-2 border-black">
+        <div class="w-full lg:w-2/5 min-h-[220px] lg:min-h-screen bg-velora-100 flex items-center justify-center border-r-2 border-black">
 
             <img
                 src="{{ asset('images/velora_logo.png') }}"
