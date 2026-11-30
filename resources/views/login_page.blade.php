@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -63,7 +64,7 @@
 
                     <button
                         type="submit"
-                        class="w-full bg-[#7e9a74] text-white text-xl py-2 font-semibold rounded-xl hover:bg-[#56724b] hover:scale-95 transition duration-200"
+                        class="w-full bg-velora-500 text-velora-50 text-xl py-2 font-semibold rounded-xl hover:bg-velora-700 hover:scale-95 transition duration-200"
                     >
                         Login
                     </button>
