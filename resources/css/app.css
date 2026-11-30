@@ -5,13 +5,9 @@
 
 @theme {
     --color-velora-50: #f2f7f1;
-    --color-velora-100: #e1eddf;
-    --color-velora-200: #c5ddc3;
-    --color-velora-500: #60966a;
-    --color-velora-600: #477d52;
-    --color-velora-700: #315b40;
-    --color-velora-800: #244832;
-    --color-velora-900: #193b2b;
+    --color-velora-100: #e7f0dc;
+    --color-velora-200: #729762;
+
     --font-sans:
         "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
         "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
