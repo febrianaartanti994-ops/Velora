@@ -23,7 +23,7 @@
 
             <div class="col-span-5 flex flex-col justify-center rounded-sm bg-primary p-6 text-white sm:col-span-4">
                 <span class="text-sm font-medium opacity-90">Total User</span>
-                <span class="my-2 text-3xl font-bold sm:text-4xl">{{ $totalUser }}</span>
+                <span class="mt-2 text-3xl font-bold sm:text-4xl">{{ $totalUser }}</span>
             </div>
 
             <div class="col-span-7 flex flex-col justify-center rounded-sm bg-primary p-6 text-white sm:col-span-8">
