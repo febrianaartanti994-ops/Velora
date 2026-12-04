@@ -2,7 +2,30 @@
 
 namespace App\Http\Controllers;
 
-abstract class Controller
-{
-    //
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+
+class AdminController extends Controller {
+    public function index(Request $request){
+        $totalUser = User::count();
+        
+        $userAktif = User::where('status', true)->count();
+        $userTdkAktif = User::where('status', false)->count();
+
+        $users = User::when($request->search, function($query, $search){
+            $query->where('username', 'like', "%{$search}%")
+                ->orWhere('email', 'like', "%{$search}%");
+        })
+        ->latest()
+        ->get();
+
+        return view('adminPage', compact(
+            'totalUser',
+            'userAktif',
+            'userTdkAktif',
+            'users'
+        ));
+
+    }
 }

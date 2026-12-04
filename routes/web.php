@@ -15,3 +15,4 @@ Route::view('/activity', 'activity')->name('activity');
 Route::view('/records', 'records')->name('records');
 Route::view('/assistant', 'assistant')->name('assistant'); 
 Route::view('/user', 'user_flex')->name('user_flex');
+Route::view('/admin', 'adminPage')->name('adminPage');
