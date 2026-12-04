@@ -12,7 +12,7 @@
 
 </head>
 
-<body class="font-sans">
+<body>
 
     <div class="min-h-screen flex flex-col lg:flex-row">
 

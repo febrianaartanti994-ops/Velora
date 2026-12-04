@@ -8,19 +8,27 @@
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-white font-sans antialiased">
+<body class="min-h-screen bg-velora-50 font-sans antialiased">
     
-    <header class="bg-velora-200 text-white">
-        <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-            <a href="{{ route('adminPage') }}" class="text-xl font-bold tracking-tight">Velora</a>
-            <nav class="flex items-center gap-6 text-sm font-medium">
+    <header class="sticky top-0 z-50 bg-velora-200 text-white shadow-sm">
+        <div class="mx-auto flex w-full items-center justify-between px-5 py-1">
+
+            <a href="{{ route('adminPage') }}" class="flex items-center gap-2.5 text-xl font-bold tracking-tight text-white">
+                <img
+                src="{{ asset('images/velora_logo.png') }}"
+                alt="Logo Velora Greenhouse"
+                class="h-15 w-auto"
+            >
+                <span>Velora</span> 
+            </a>
+            <nav class="flex items-center text-sm font-medium gap-5">
                 <a href="{{ route('adminPage') }}" class="underline underline-offset-4">Dashboard</a>
                 <a href="#" class="opacity-85 hover:opacity-100">User Management</a>
             </nav>
         </div>
     </header>
 
-    <section class="bg-velora-100 py-8">
+    <section class="bg-velora-200 py-8">
         <div class="mx-auto grid max-w-6xl grid-cols-12 gap-6 px-6">
 
             <div class="col-span-5 flex flex-col justify-center rounded-sm bg-primary p-6 text-white sm:col-span-4">
@@ -45,9 +53,9 @@
 
     <main class="py-8">
         <div class="mx-auto max-w-6xl px-6">
-            <div class="overflow-hidden rounded-sm color-velora-200 text-white">
+            <div class="overflow-hidden rounded-sm bg-velora-200 text-white">
 
-                <div class="flex flex-col justify-between gap-3 border-b border-white/20 px-6 py-4 sm:flex-row sm:items-center">
+                <div class="flex flex-col justify-between gap-3 border-b border-black/20 px-6 py-4 sm:flex-row sm:items-center">
                     <h2 class="text-base font-semibold">Tabel Database User</h2>
 
                     <form method="GET" action="{{ route('adminPage') }}">
