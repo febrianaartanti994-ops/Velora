@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminController;
 
 Route::get('/register', function () {
     return view('register_page');
@@ -9,6 +10,10 @@ Route::get('/register', function () {
 Route::get('/masuk', function () {
     return view('login_page');
 });
+
+Route::get('/admin', [AdminController::class, 'index'])->name('adminPage');
+
+
 
 Route::view('/', 'dashboard')->name('dashboard');
 Route::view('/activity', 'activity')->name('activity');
