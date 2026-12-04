@@ -11,7 +11,7 @@ Route::get('/masuk', function () {
     return view('login_page');
 });
 
-Route::get('/admin', [AdminController::class, 'admin'])->name('adminPage');
+Route::get('/admin', [AdminController::class, 'index'])->name('adminPage');
 
 
 
