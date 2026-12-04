@@ -4,22 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin</title>
-    <link rel="stylesheet" href="./css/app.css">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-white font-sans antialiased">
     
-    <header class="color-velora-200 text-white">
+    <header class="bg-velora-200 text-white">
         <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
             <a href="{{ route('adminPage') }}" class="text-xl font-bold tracking-tight">Velora</a>
-            <nav class="flex items-center ap-6 text-sm font-medium">
+            <nav class="flex items-center gap-6 text-sm font-medium">
                 <a href="{{ route('adminPage') }}" class="underline underline-offset-4">Dashboard</a>
                 <a href="#" class="opacity-85 hover:opacity-100">User Management</a>
             </nav>
         </div>
     </header>
 
-    <section class="color-velora-100 py-8">
-        <div class=""mx-auto grid max-w-6xl grid-cols-12 gap-6 px-6>
+    <section class="bg-velora-100 py-8">
+        <div class="mx-auto grid max-w-6xl grid-cols-12 gap-6 px-6">
 
             <div class="col-span-5 flex flex-col justify-center rounded-sm bg-primary p-6 text-white sm:col-span-4">
                 <span class="text-sm font-medium opacity-90">Total User</span>
