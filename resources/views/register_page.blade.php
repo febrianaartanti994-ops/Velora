@@ -34,7 +34,6 @@
                             <input
                                 type="text"
                                 name="petani_name"
-                                placeholder="Budi"
                                 class="w-full border border-gray-800 rounded-lg px-3 py-2 text-sm"
                             >
                         </div>
@@ -44,7 +43,6 @@
                             <input
                                 type="text"
                                 name="username"
-                                placeholder="Budisipetani"
                                 class="w-full border border-gray-800 rounded-lg px-3 py-2 text-sm"
                             >
                         </div>
@@ -55,7 +53,6 @@
                         <input
                             type="email"
                             name="email"
-                            placeholder="Xxxx@gmail.com"
                             class="w-full border border-gray-800 rounded-lg px-3 py-2 text-sm"
                         >
                     </div>
@@ -65,7 +62,6 @@
                         <input
                             type="password"
                             name="password"
-                            placeholder="********"
                             class="w-full border border-gray-800 rounded-lg px-3 py-2 text-sm"
                         >
                     </div>
