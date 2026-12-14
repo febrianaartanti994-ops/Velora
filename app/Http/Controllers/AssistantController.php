@@ -10,36 +10,37 @@ class AssistantController extends Controller
 {
     public function sendMessage(Request $request)
     {
-        $request->validate([
-            'message' => 'required|string|max:1000',
+        $userId=Auth::id();
+        if(!$userId){
+            return response()->json([
+                'status'=>'error',
+                'message'=>'Silahkan logi terlebih dahulu'
+            ], 401);
+        }
+
+        $validated=$request->validate([
+            'message'=>'requires|string|max:1000',
         ]);
 
-        $webhookUrl = env('N8N_CHAT_WEBHOOK_URL');
-
-        try {
-            $response = Http::timeout(60)->post($webhookUrl, [
-                'user_id' => Auth::id() ?? 1,
-                'message' => $request->input('message'),
+        try{
+            $response=Http::timeout(20)->post(env('N8N_CHAT_WEBHOOK_URL'),[
+                'user_id'=>$userId,
+                'message'=>$validated['message'],
             ]);
-
-            if ($response->successful()) {
-                $data = $response->json();
-
+            if($response->successful()){
                 return response()->json([
-                    'status' => 'success',
-                    'reply'  => $data['reply'] ?? 'Maaf, Velora AI belum bisa menjawab saat ini.',
+                    'status'=> 'success',
+                    'replay'=>$response->json('replay')??'VELORA ai belum dapat menjawab pertanyaan anda saat ini'
                 ]);
             }
-
             return response()->json([
-                'status'  => 'error',
-                'message' => 'Gagal terhubung ke server AI (HTTP ' . $response->status() . ').',
+                'status'=>'error',
+                'message'=>'Server AI bermasalah (HTTP'.$response->status().')',
             ], 502);
-
-        } catch (\Exception $e) {
+        } catch(\Throwable $e){
             return response()->json([
-                'status'  => 'error',
-                'message' => 'Gangguan koneksi ke Velora AI: ' . $e->getMessage(),
+                'status'=>'error',
+                'message'=>'Gagal terhubung ke VELORA ai',
             ], 500);
         }
     }
