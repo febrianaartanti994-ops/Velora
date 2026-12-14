@@ -10,33 +10,33 @@
 </head>
 <body class="min-h-screen bg-velora-50 font-sans antialiased">
     
-    <header class="sticky top-0 z-50 bg-velora-200 text-white shadow-sm">
-        <div class="mx-auto flex w-full items-center justify-between px-5 py-1">
+    <header class="sticky top-0 z-50 bg-velora-200 text-white px-4 sm:px-8 py-3.5 shadow-sm">
+        <div class="mx-auto flex flex-wrap max-w-6xl items-center justify-between gap-3">
 
-            <a href="{{ route('adminPage') }}" class="flex items-center gap-2.5 text-xl font-bold tracking-tight text-white">
+            <a href="{{ route('adminPage') }}" class="flex items-center gap-2.5 text-xl sm:text-2xl font-bold tracking-wide hover:opacity-90 transition">
                 <img
                 src="{{ asset('images/velora_logo.png') }}"
                 alt="Logo Velora Greenhouse"
-                class="h-15 w-auto"
+                class="h-8 w-auto sm:h-9"
             >
                 <span>Velora</span> 
             </a>
-            <nav class="flex items-center text-sm font-medium gap-5">
-                <a href="{{ route('adminPage') }}" class="underline underline-offset-4">Dashboard</a>
-                <a href="#" class="opacity-85 hover:opacity-100">User Management</a>
+            <nav class="w-full sm:w-auto sm:order-2 flex items-center justify-start sm:justify-center gap-5 sm:gap-8 text-sm sm:text-base font-medium border-t border-white/15 pt-2.5 sm:border-0 sm:pt-0 overflow-x-auto whitespace-nowrap">
+                <a href="{{ route('adminPage') }}" class="underline underline-offset-8 font-semibold">Dashboard</a>
+                <a href="#" class="hover:text-velora-100 transition-colors">User Management</a>
             </nav>
         </div>
     </header>
 
-    <section class="bg-velora-200 py-8">
-        <div class="mx-auto grid max-w-6xl grid-cols-12 gap-6 px-6">
+    <section class="bg-velora-200 py-6 sm:py-8">
+        <div class="mx-auto grid max-w-6xl grid-cols-12 gap-4 px-4 sm:gap-6 sm:px-6">
 
-            <div class="col-span-5 flex flex-col justify-center rounded-sm bg-primary p-6 text-white sm:col-span-4">
+            <div class="col-span-12 flex flex-col justify-center rounded-sm bg-primary p-5 text-white sm:col-span-4 sm:p-6">
                 <span class="text-sm font-medium opacity-90">Total User</span>
                 <span class="mt-2 text-3xl font-bold sm:text-4xl">{{ $totalUser }}</span>
             </div>
 
-            <div class="col-span-7 flex flex-col justify-center rounded-sm bg-primary p-6 text-white sm:col-span-8">
+            <div class="col-span-12 flex flex-col justify-center rounded-sm bg-primary p-5 text-white sm:col-span-8 sm:p-6">
                 <span class="text-sm font-medium opacity-90">Status Keaktifan User</span>
                 <div class="mt-2 flex flex-wrap items-baseline gap-x-6 gap-y-1">
                     <span class="text-2xl font-bold sm:text-3xl">
@@ -51,39 +51,39 @@
         </div>
     </section>
 
-    <main class="py-8">
-        <div class="mx-auto max-w-6xl px-6">
+    <main class="py-6 sm:py-8">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
             <div class="overflow-hidden rounded-sm bg-velora-200 text-white">
 
-                <div class="flex flex-col justify-between gap-3 border-b border-black/20 px-6 py-4 sm:flex-row sm:items-center">
+                <div class="flex flex-col justify-between gap-3 border-b border-black/20 px-4 py-4 sm:flex-row sm:items-center sm:px-6">
                     <h2 class="text-base font-semibold">Tabel Database User</h2>
 
-                    <form method="GET" action="{{ route('adminPage') }}">
+                    <form method="GET" action="{{ route('adminPage') }}" class="w-full sm:w-auto">
                         <input type="text" 
                         name="search" 
                         value="{{ request('search') }}"
                         placeholder="Cari username atau email..."
-                        class="rounded-sm bg-white/15 px-3 py-1.5 text-sm text-white placeholder-white/70 focus:outline-none focus:ring-1 focus:ring-white">
+                        class="w-full rounded-sm bg-white/15 px-3 py-1.5 text-sm text-white placeholder-white/70 focus:outline-none focus:ring-1 focus:ring-white s,:w-64">
                     </form>
                 </div>
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-sm">
-                        <thead class="border-b border-white/20 bg-black/10 text-xs uppercase">
+                        <thead class="border-b border-white/20 bg-black/10 text-xs uppercase whitespace-nowrap">
                             <tr>
-                                <th class="px-6 py-3">ID</th>
-                                <th class="px-6 py-3">Username</th>
-                                <th class="px-6 py-3">Email</th>
-                                <th class="px-6 py-3">Status</th>
-                                <th class="px-6 py-3">Terakhir Aktif</th>
+                                <th class="px-6 py-3 sm:px-6">ID</th>
+                                <th class="px-6 py-3 sm:px-6">Username</th>
+                                <th class="px-6 py-3 sm:px-6">Email</th>
+                                <th class="px-6 py-3 sm:px-6">Status</th>
+                                <th class="px-6 py-3 sm:px-6">Terakhir Aktif</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-white/15">
+                        <tbody class="divide-y divide-white/15 whitespace-nowrap">
                             @forelse($users as $user)
                             <tr class="hover:bg-white/10">
-                                <td class="px-6 py-3.5 font-mono text-xs">{{ $user->id }}</td>
-                                <td class="px-6 py-3.5 font-medium">{{ $user->username }}</td>
-                                <td class="px-6 py-3.5 opacity-90">{{ $user->email }}</td>
+                                <td class="px-6 py-3.5 font-mono text-xs sm:px-6">{{ $user->id }}</td>
+                                <td class="px-6 py-3.5 font-medium sm:px-6">{{ $user->username }}</td>
+                                <td class="px-6 py-3.5 opacity-90 sm:px-6">{{ $user->email }}</td>
                                 <td class="px-6 py-3.5">
                                     @if($user->status)
                                         <span class="rounded-sm bg-white/20 px-2.5 py-0.5  text-xs font-medium">Aktif</span>
@@ -91,13 +91,13 @@
                                         <span class="rounded-sm bg-black/20 px-2.5 py-0.5 text-xs font-medium opacity-80">Tidak Aktif</span>
                                     @endif
                                 </td>
-                                <td class="px-6 py-3.5 opacity-80">
+                                <td class="px-4 py-3.5 opacity-80 sm:px-6">
                                     {{ $user->updated_at ? $user->updated_at->diffForHumans() : '-' }}
                                 </td>
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="5" class="px-6 py-6 text-center opacity-80">
+                                <td colspan="5" class="px-4 py-6 text-center opacity-80 sm:px-6">
                                     Tidak ada data user yang ditemukan.
                                 </td>
                             </tr>
