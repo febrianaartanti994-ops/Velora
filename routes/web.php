@@ -9,7 +9,6 @@ Route::get('/register', fn() => view('register_page'))->name('register');
 Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/masuk', [AuthController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
 Route::get('/admin', [AdminController::class, 'index'])->name('adminPage');
 
 Route::middleware(['auth'])->group(function () {
