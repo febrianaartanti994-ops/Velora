@@ -21,7 +21,7 @@
                 alt="Logo Velora Greenhouse"
                 class="h-8 w-auto sm:h-9"
             >
-                <span>Velora</span> 
+                <span>Velora</span>
             </a>
 
             <div class="hidden md:flex items-center space-x-8 text-base font-medium">
