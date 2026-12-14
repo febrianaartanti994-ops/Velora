@@ -6,13 +6,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 
-class AiAssistantController extends Controller
+class AssistantController extends Controller
 {
-    public function index()
-    {
-        return view('VELORA');
-    }
-
     public function sendMessage(Request $request)
     {
         $request->validate([
@@ -22,8 +17,8 @@ class AiAssistantController extends Controller
         $webhookUrl = env('N8N_CHAT_WEBHOOK_URL');
 
         try {
-            $response = Http::timeout(30)->post($webhookUrl, [
-                'user_id' => Auth::id(),
+            $response = Http::timeout(60)->post($webhookUrl, [
+                'user_id' => Auth::id() ?? 1,
                 'message' => $request->input('message'),
             ]);
 
@@ -32,7 +27,7 @@ class AiAssistantController extends Controller
 
                 return response()->json([
                     'status' => 'success',
-                    'reply'  => $data['reply'] ?? 'Mohon maaf VELORA ai tidak dapat dijangkau',
+                    'reply'  => $data['reply'] ?? 'Maaf, Velora AI belum bisa menjawab saat ini.',
                 ]);
             }
 
@@ -44,7 +39,7 @@ class AiAssistantController extends Controller
         } catch (\Exception $e) {
             return response()->json([
                 'status'  => 'error',
-                'message' => 'Terjadi gangguan koneksi ke Velora AI: ' . $e->getMessage(),
+                'message' => 'Gangguan koneksi ke Velora AI: ' . $e->getMessage(),
             ], 500);
         }
     }
