@@ -53,13 +53,13 @@
                         V
                     </div>
                     <div class="bg-velora-100 text-gray-800 px-4 py-3 rounded-2xl rounded-tl-none text-sm leading-relaxed shadow-xs break-words">
-                        Halo, <strong>{{ Auth::user()->name ?? 'Petani' }}</strong>. Ada yang bisa saya bantu terkait kebun Anda?
+                        Halo, {{ Auth::user()->name ?? 'Petani' }}. Ada yang bisa saya bantu terkait kebun Anda?
                     </div>
                 </div>
             </div>
 
-            <div class="p-3 sm:p-4 bg-white border-t border-velora-100">
-                <form id="chat-form" data-endpoint="{{ route('ai.send') }}" class="bg-velora-50 border border-velora-200/30 focus-within:border-velora-200 focus-within:ring-2 focus-within:ring-velora-200/20 rounded-xl p-1.5 sm:p-2 flex items-center gap-2 sm:gap-3 transition-all">
+            <div class="p-3 sm:p-4 bg-white">
+                <form id="chat-form" data-endpoint="{{ route('ai.send') }}" class="bg-velora-50 border border-velora-200/30 focus-within:border-velora-200 focus-within:ring-2 focus-within:ring-velora-200/20 rounded-lg p-1.5 sm:p-2 flex items-center gap-2 sm:gap-3 transition-all">
                     <input 
                         type="text" 
                         id="chat-input" 
@@ -71,9 +71,8 @@
                     <button 
                         type="submit" 
                         id="send-btn"
-                        class="bg-velora-200 hover:brightness-95 active:scale-95 text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg font-medium text-sm transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shrink-0 shadow-xs"
+                        class="bg-velora-200 hover:brightness-95 active:scale-95 text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-medium text-sm transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shrink-0 shadow-xs"
                     >
-                        <span>Kirim</span>
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
                             <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
                         </svg>
