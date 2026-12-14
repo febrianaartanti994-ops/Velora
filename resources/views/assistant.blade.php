@@ -12,15 +12,13 @@
 </head>
 <body class="bg-velora-50 min-h-screen flex flex-col font-sans text-gray-800 antialiased">
 
-<!-- Navbar Utama Velora (Hamburger di HP, Horizontal di Desktop) -->
     <nav class="bg-velora-200 text-white px-4 sm:px-8 py-3.5 shadow-sm relative">
         <div class="max-w-6xl mx-auto flex items-center justify-between">
-            <!-- Logo Velora -->
+
             <a href="{{ route('dashboard') }}" class="text-xl sm:text-2xl font-bold tracking-wide hover:opacity-90 transition">
                 Velora
             </a>
 
-            <!-- Menu Desktop (Tersembunyi di HP) -->
             <div class="hidden md:flex items-center space-x-8 text-base font-medium">
                 <a href="{{ route('dashboard') }}" class="hover:text-velora-100 transition-colors">Dashboard</a>
                 <a href="{{ route('activity') }}" class="hover:text-velora-100 transition-colors">Activity</a>
