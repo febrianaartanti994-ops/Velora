@@ -10,23 +10,16 @@
 </head>
 <body class="min-h-screen bg-velora-50 font-sans antialiased">
     
-    <header class="sticky top-0 z-50 bg-velora-200 text-white px-4 sm:px-8 py-3.5 shadow-sm">
-        <div class="mx-auto flex flex-wrap max-w-6xl items-center justify-between gap-3">
+    <nav class="bg-velora-200 text-white px-4 sm:px-8 py-3.5 shadow-sm">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <a href="{{ route('adminPage') }}" class="text-xl sm:text-2xl font-bold tracking-wide hover:opacity-90 transition">Velora</a>
 
-            <a href="{{ route('adminPage') }}" class="flex items-center gap-2.5 text-xl sm:text-2xl font-bold tracking-wide hover:opacity-90 transition">
-                <img
-                src="{{ asset('images/velora_logo.png') }}"
-                alt="Logo Velora Greenhouse"
-                class="h-8 w-auto sm:h-9"
-            >
-                <span>Velora</span> 
-            </a>
-            <nav class="w-full sm:w-auto sm:order-2 flex items-center justify-start sm:justify-center gap-5 sm:gap-8 text-sm sm:text-base font-medium border-t border-white/15 pt-2.5 sm:border-0 sm:pt-0 overflow-x-auto whitespace-nowrap">
-                <a href="{{ route('adminPage') }}" class="underline underline-offset-8 font-semibold">Dashboard</a>
-                <a href="#" class="hover:text-velora-100 transition-colors">User Management</a>
-            </nav>
+            <div class="w-full sm:w-auto sm:order-2 flex items-center justify-between sm:justify-center gap-4 sm:gap-8 text-sm sm:text-base font-medium border-t border-white/15 pt-2.5 sm:border-0 sm:pt-0 overflow-x-auto whitespace-nowrap">
+                <a href="{{ route('dashboard') }}" class="hover:text-velora-100 transition-colors">Dashboard</a>
+                <a href="{{ route('activity') }}" class="hover:text-velora-100 transition-colors">User Management</a>
+            </div>
         </div>
-    </header>
+    </nav>
 
     <section class="bg-velora-200 py-6 sm:py-8">
         <div class="mx-auto grid max-w-6xl grid-cols-12 gap-4 px-4 sm:gap-6 sm:px-6">
