@@ -13,20 +13,24 @@
    <nav class="bg-velora-200 text-white px-4 sm:px-8 py-3.5 shadow-sm relative">
         <div class="max-w-6xl mx-auto flex items-center justify-between">
 
-            <a href="{{ route('adminPage') }}" class="text-xl sm:text-2xl font-bold tracking-wide hover:opacity-90 transition">
+            <a href="{{ route('adminPage') }}" class="flex items-center gap-2.5 text-xl sm:text-2xl font-bold tracking-wide hover:opacity-90 transition">
                 <img
                 src="{{ asset('images/velora_logo.png') }}"
                 alt="Logo Velora Greenhouse"
-                class="h-8 w-auto sm:h-9"
-                >
-
-                Velora
+                class="h-8 w-auto sm:h-9">
+                <span>Velora</span> 
             </a>
 
             <div class="hidden md:flex items-center space-x-8 text-base font-medium">
                 <a href="{{ route('dashboard') }}" class="hover:text-velora-100 transition-colors">Dashboard</a>
                 <a href="{{ route('activity') }}" class="hover:text-velora-100 transition-colors">User Management</a>
             </div>
+
+             <button type="button" id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg hover:bg-white/15 active:scale-95 transition cursor-pointer">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+            </button>
 
         </div>
 
