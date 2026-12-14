@@ -12,19 +12,40 @@
 </head>
 <body class="bg-velora-50 min-h-screen flex flex-col font-sans text-gray-800 antialiased">
 
-    <nav class="bg-velora-200 text-white px-4 sm:px-8 py-3.5 shadow-sm">
-        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-            <a href="{{ route('dashboard') }}" class="text-xl sm:text-2xl font-bold tracking-wide hover:opacity-90 transition">Velora</a>
-            <a href="{{ route('user_flex') }}" class="sm:order-3 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-velora-100 flex items-center justify-center text-velora-200 font-bold hover:scale-105 active:scale-95 transition-transform shadow-xs shrink-0" title="Profil Petani ({{ Auth::user()->name ?? 'Petani' }})">
-                {{ strtoupper(substr(Auth::user()->name ?? 'P', 0, 1)) }}
+<!-- Navbar Utama Velora (Hamburger di HP, Horizontal di Desktop) -->
+    <nav class="bg-velora-200 text-white px-4 sm:px-8 py-3.5 shadow-sm relative">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <!-- Logo Velora -->
+            <a href="{{ route('dashboard') }}" class="text-xl sm:text-2xl font-bold tracking-wide hover:opacity-90 transition">
+                Velora
             </a>
 
-            <div class="w-full sm:w-auto sm:order-2 flex items-center justify-between sm:justify-center gap-4 sm:gap-8 text-sm sm:text-base font-medium border-t border-white/15 pt-2.5 sm:border-0 sm:pt-0 overflow-x-auto whitespace-nowrap">
+            <!-- Menu Desktop (Tersembunyi di HP) -->
+            <div class="hidden md:flex items-center space-x-8 text-base font-medium">
                 <a href="{{ route('dashboard') }}" class="hover:text-velora-100 transition-colors">Dashboard</a>
                 <a href="{{ route('activity') }}" class="hover:text-velora-100 transition-colors">Activity</a>
                 <a href="{{ route('records') }}" class="hover:text-velora-100 transition-colors">Records</a>
                 <a href="{{ route('assistant') }}" class="underline underline-offset-8 font-semibold">AI Assistant</a>
             </div>
+
+            <div class="flex items-center gap-3">
+                <a href="{{ route('user_flex') }}" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-velora-100 flex items-center justify-center text-velora-200 font-bold hover:scale-105 active:scale-95 transition-transform shadow-xs shrink-0" title="Profil Petani">
+                    {{ strtoupper(substr(Auth::user()->name ?? 'P', 0, 1)) }}
+                </a>
+
+                <button type="button" id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg hover:bg-white/15 active:scale-95 transition cursor-pointer">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden mt-3 pt-3 border-t border-white/15 flex flex-col space-y-2 text-sm font-medium">
+            <a href="{{ route('dashboard') }}" class="px-3 py-2 rounded-lg hover:bg-white/10 transition">Dashboard</a>
+            <a href="{{ route('activity') }}" class="px-3 py-2 rounded-lg hover:bg-white/10 transition">Activity</a>
+            <a href="{{ route('records') }}" class="px-3 py-2 rounded-lg hover:bg-white/10 transition">Records</a>
+            <a href="{{ route('assistant') }}" class="px-3 py-2 rounded-lg bg-white/15 font-semibold">AI Assistant</a>
         </div>
     </nav>
 
