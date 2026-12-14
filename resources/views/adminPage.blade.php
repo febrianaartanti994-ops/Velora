@@ -10,14 +10,29 @@
 </head>
 <body class="min-h-screen bg-velora-50 font-sans antialiased">
     
-    <nav class="bg-velora-200 text-white px-4 sm:px-8 py-3.5 shadow-sm">
-        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-            <a href="{{ route('adminPage') }}" class="text-xl sm:text-2xl font-bold tracking-wide hover:opacity-90 transition">Velora</a>
+   <nav class="bg-velora-200 text-white px-4 sm:px-8 py-3.5 shadow-sm relative">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
 
-            <div class="w-full sm:w-auto sm:order-2 flex items-center justify-between sm:justify-center gap-4 sm:gap-8 text-sm sm:text-base font-medium border-t border-white/15 pt-2.5 sm:border-0 sm:pt-0 overflow-x-auto whitespace-nowrap">
+            <a href="{{ route('adminPage') }}" class="text-xl sm:text-2xl font-bold tracking-wide hover:opacity-90 transition">
+                <img
+                src="{{ asset('images/velora_logo.png') }}"
+                alt="Logo Velora Greenhouse"
+                class="h-8 w-auto sm:h-9"
+                >
+
+                Velora
+            </a>
+
+            <div class="hidden md:flex items-center space-x-8 text-base font-medium">
                 <a href="{{ route('dashboard') }}" class="hover:text-velora-100 transition-colors">Dashboard</a>
                 <a href="{{ route('activity') }}" class="hover:text-velora-100 transition-colors">User Management</a>
             </div>
+
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden mt-3 pt-3 border-t border-white/15 flex flex-col space-y-2 text-sm font-medium">
+            <a href="{{ route('dashboard') }}" class="px-3 py-2 rounded-lg hover:bg-white/10 transition">Dashboard</a>
+            <a href="{{ route('activity') }}" class="px-3 py-2 rounded-lg hover:bg-white/10 transition">User Management</a>
         </div>
     </nav>
 
