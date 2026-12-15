@@ -9,14 +9,14 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-=======
+
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Velora AI Assistant</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/assistant.js'])
->>>>>>> 72454fc41218590ac56cd9223de523023e2b7dbb
+
 </head>
 <body class="bg-velora-50 min-h-screen flex flex-col font-sans text-gray-800 antialiased">
 
@@ -39,13 +39,8 @@
             <div class="hidden md:flex items-center space-x-8 text-base font-medium">
                 <a href="{{ route('dashboard') }}" class="hover:text-velora-100 transition-colors">Dashboard</a>
                 <a href="{{ route('activity') }}" class="hover:text-velora-100 transition-colors">Activity</a>
-<<<<<<< HEAD
                 <a href="{{ route('records') }}" class="underline underline-offset-8 font-semibold">Records</a>
                 <a href="{{ route('assistant') }}" class="hover:text-velora-100 transition-colors">AI Assistant</a>
-=======
-                <a href="{{ route('records') }}" class="hover:text-velora-100 transition-colors">Records</a>
-                <a href="{{ route('assistant') }}" class="underline underline-offset-8 font-semibold">AI Assistant</a>
->>>>>>> 72454fc41218590ac56cd9223de523023e2b7dbb
             </div>
 
             <div class="flex items-center gap-3">
@@ -53,11 +48,7 @@
                     {{ strtoupper(substr(Auth::user()->name ?? 'P', 0, 1)) }}
                 </a>
 
-<<<<<<< HEAD
                 <button type="button" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg hover:bg-white/15 active:scale-95 transition cursor-pointer">
-=======
-                <button type="button" id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg hover:bg-white/15 active:scale-95 transition cursor-pointer">
->>>>>>> 72454fc41218590ac56cd9223de523023e2b7dbb
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
