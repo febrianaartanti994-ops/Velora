@@ -1,67 +1,67 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Http\Controllers\Controller;
-
+use App\Services\SupabaseService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Http;
 
-class AuthController extends Controller
-{
-    private function supabase()
-    {
-        return Http::withHeaders([
-            'apikey'        => config('services.supabase.key'),
-            'Authorization' => 'Bearer ' . config('services.supabase.key'),
-        ])->baseUrl(config('services.supabase.url') . '/rest/v1');
+class AuthController extends Controller{
+    public function __construct(protected SupabaseService $supabase) {}
+
+    public function showRegister(){
+        return view('register_page');
     }
 
-    public function register(Request $request)
-    {
-
-    $data = $request->validate([
-        'name'     => 'required|string|max:255',
-        'username' => 'required|string|max:255',
-        'email'    => 'required|email',
-        'password' => 'required|min:8',
-        'lokasi'   => 'nullable|string|max:255',
-        'tanaman'  => 'nullable|string|max:255',
-
-    ]);
-
-    $data['password'] = Hash::make($data['password']);
-    $data['created_at'] = now()->toDateTimeString();
-    $data['status'] = 'active';
-
-    $userData = collect($data)->only(['name', 'username', 'email', 'password', 'lokasi', 'created_at', 'status'])->all();
-
-    $response = $this->supabase()
-        ->withHeaders(['Prefer' => 'return=representation'])
-        ->post('/users', $userData);
-
-    if ($response->failed()) {
-        dd($response->status(), $response->json());
+    public function showLogin(){
+        return view('login_page');
     }
 
-    $user = $response->json()[0];
-
-    if (! empty($data['tanaman'])) {
-        $this->supabase()->post('/user_plants', [
-            'user_id'       => $user['id'],
-            'nama_tanaman'  => $data['tanaman'],
-            'tanggal_tanam' => now()->toDateString(),
+    public function register(Request $request){
+        $data = $request->validate([
+            'name'     => 'required|string|max:255',
+            'username' => 'required|string|max:255',
+            'email'    => 'required|email',
+            'password' => 'required|min:8',
+            'lokasi'   => 'nullable|string|max:255',
+            'tanaman'  => 'nullable|string|max:255',
         ]);
+
+        $userData = [
+            'name'       => $data['name'],
+            'username'   => $data['username'],
+            'email'      => $data['email'],
+            'password'   => Hash::make($data['password']),
+            'lokasi'     => $data['lokasi'] ?? null,
+            'created_at' => now()->toDateTimeString(),
+            'status'     => 'active',
+        ];
+
+        $inserted = $this->supabase->insert('users', $userData);
+
+        if (!$inserted) {
+            return back()->withErrors(['register' => 'Gagal mendaftarkan akun.'])->withInput();
+        }
+
+        $user = $this->supabase->get('users', [
+            'select' => 'id',
+            'email'  => 'eq.' . $data['email'],
+            'limit'  => 1,
+        ])[0] ?? null;
+
+        if ($user && !empty($data['tanaman'])) {
+            $this->supabase->insert('user_plants', [
+                'user_id'       => $user['id'],
+                'nama_tanaman'  => $data['tanaman'],
+                'tanggal_tanam' => now()->toDateString(),
+            ]);
+        }
+
+        session(['user_id' => $user['id']]);
+
+        return redirect()->route('dashboard')->with('success', 'Berhasil mendaftar, selamat datang!');
     }
 
-    session(['user_id' => $user['id']]);
-
-    return redirect()->route('dashboard')->with('success', 'Berhasil mendaftar, selamat datang!');
-    }
-    
-
-    public function login(Request $request)
-    {
+    public function login(Request $request){
         $request->validate([
             'login'    => 'required|string',
             'password' => 'required|string',
@@ -70,15 +70,13 @@ class AuthController extends Controller
         $login = $request->login;
         $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
 
-        $response = $this->supabase()->get('/users', [
+        $user = $this->supabase->get('users', [
             'select' => '*',
             $field   => 'eq.' . $login,
             'limit'  => 1,
-        ]);
+        ])[0] ?? null;
 
-        $user = $response->json()[0] ?? null;
-
-        if (! $user || ! Hash::check($request->password, $user['password'])) {
+        if (!$user || !Hash::check($request->password, $user['password'])) {
             return back()->withErrors(['login' => 'Username/email atau kata sandi salah.'])->onlyInput('login');
         }
 
@@ -88,71 +86,72 @@ class AuthController extends Controller
         return redirect()->route('dashboard')->with('success', 'Berhasil masuk, selamat datang kembali!');
     }
 
-    public function update(Request $request)
-    {
-    $userId = session('user_id');
+    public function profile(){
+        $userId = session('user_id');
 
-    if (!$userId) {
-        return redirect()->route('login');
+        $user = (object) ($this->supabase->get('users', [
+            'select' => '*',
+            'id'     => 'eq.' . $userId,
+            'limit'  => 1,
+        ])[0] ?? []);
+
+        $plant = $this->supabase->get('user_plants', [
+            'select'  => 'nama_tanaman',
+            'user_id' => 'eq.' . $userId,
+            'limit'   => 1,
+        ])[0]['nama_tanaman'] ?? '';
+
+        return view('user_flex', compact('user', 'plant'));
     }
 
-    $data = $request->validate([
-        'name'     => 'required|string|max:255',
-        'username' => 'required|string|max:255',
-        'email'    => 'required|email',
-        'lokasi'   => 'nullable|string|max:255',
-        'tanaman'  => 'nullable|string|max:255',
-    ]);
+    public function update(Request $request){
+        $userId = session('user_id');
 
-
-    $userData = collect($data)
-        ->only(['name', 'username', 'email', 'lokasi'])
-        ->all();
-
-    $response = $this->supabase()
-        ->patch('/users?id=eq.' . $userId, $userData);
-
-    if ($response->failed()) {
-        return back()->withErrors([
-            'update' => 'Gagal memperbarui profil.'
+        $data = $request->validate([
+            'name'     => 'required|string|max:255',
+            'username' => 'required|string|max:255',
+            'email'    => 'required|email',
+            'lokasi'   => 'nullable|string|max:255',
+            'tanaman'  => 'nullable|string|max:255',
         ]);
-    }
 
+        $updated = call_user_func([$this->supabase, 'update'], 'users', ['id' => 'eq.' . $userId], [
+            'name'     => $data['name'],
+            'username' => $data['username'],
+            'email'    => $data['email'],
+            'lokasi'   => $data['lokasi'] ?? null,
+        ]);
 
-    $plantResponse = $this->supabase()->get('/user_plants', [
-        'select'  => '*',
-        'user_id' => 'eq.' . $userId,
-        'limit'   => 1,
-    ]);
-
-    $plant = $plantResponse->json()[0] ?? null;
-
-    if (!empty($data['tanaman'])) {
-        if ($plant) {
-        
-            $this->supabase()->patch(
-                '/user_plants?user_id=eq.' . $userId,
-                ['nama_tanaman' => $data['tanaman']]
-            );
-        } else {
-    
-            $this->supabase()->post('/user_plants', [
-                'user_id'       => $userId,
-                'nama_tanaman'  => $data['tanaman'],
-                'tanggal_tanam' => now()->toDateString(),
-            ]);
+        if (!$updated) {
+            return back()->withErrors(['update' => 'Gagal memperbarui profil.']);
         }
+
+        if (!empty($data['tanaman'])) {
+            $plant = $this->supabase->get('user_plants', [
+                'select'  => 'id',
+                'user_id' => 'eq.' . $userId,
+                'limit'   => 1,
+            ])[0] ?? null;
+
+            if ($plant) {
+                call_user_func([$this->supabase, 'update'], 'user_plants', ['user_id' => 'eq.' . $userId], [
+                    'nama_tanaman' => $data['tanaman'],
+                ]);
+            } else {
+                $this->supabase->insert('user_plants', [
+                    'user_id'       => $userId,
+                    'nama_tanaman'  => $data['tanaman'],
+                    'tanggal_tanam' => now()->toDateString(),
+                ]);
+            }
+        }
+
+        return back()->with('success', 'Profil berhasil diperbarui!');
     }
 
-    return back()->with('success', 'Profil berhasil diperbarui!');
-   }
-
-    public function logout(Request $request)
-    {
+    public function logout(Request $request){
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-
         return redirect()->route('login');
     }
-    
 }
