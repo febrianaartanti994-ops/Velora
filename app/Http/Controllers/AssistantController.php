@@ -19,7 +19,7 @@ class AssistantController extends Controller
         }
 
         $validated=$request->validate([
-            'message'=>'requires|string|max:1000',
+            'message'=>'required|string|max:1000',
         ]);
 
         try{
