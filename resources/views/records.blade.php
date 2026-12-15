@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<<<<<<< HEAD
+
     <title>Velora - Records</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -22,7 +22,7 @@
 
     <nav class="bg-velora-200 text-white px-4 sm:px-8 py-3.5 shadow-sm relative">
         <div class="max-w-6xl mx-auto flex items-center justify-between">
-<<<<<<< HEAD
+
             <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 text-xl sm:text-2xl font-bold tracking-wide hover:opacity-90 transition">
                 <img
                     src="{{ asset('images/velora_logo.png') }}"
@@ -30,7 +30,6 @@
                     class="h-8 w-auto sm:h-9"
                 >
                 <span>Velora</span>
-=======
 
             <a href="{{ route('dashboard') }}" class="text-xl sm:text-2xl font-bold tracking-wide hover:opacity-90 transition">
                 Velora
@@ -69,7 +68,6 @@
         <div id="mobile-menu" class="hidden md:hidden mt-3 pt-3 border-t border-white/15 flex flex-col space-y-2 text-sm font-medium">
             <a href="{{ route('dashboard') }}" class="px-3 py-2 rounded-lg hover:bg-white/10 transition">Dashboard</a>
             <a href="{{ route('activity') }}" class="px-3 py-2 rounded-lg hover:bg-white/10 transition">Activity</a>
-<<<<<<< HEAD
             <a href="{{ route('records') }}" class="px-3 py-2 rounded-lg bg-white/15 font-semibold">Records</a>
             <a href="{{ route('assistant') }}" class="px-3 py-2 rounded-lg hover:bg-white/10 transition">AI Assistant</a>
         </div>
@@ -221,47 +219,6 @@
 
         </div>
     </main>
-=======
-            <a href="{{ route('records') }}" class="px-3 py-2 rounded-lg hover:bg-white/10 transition">Records</a>
-            <a href="{{ route('assistant') }}" class="px-3 py-2 rounded-lg bg-white/15 font-semibold">AI Assistant</a>
-        </div>
-    </nav>
-<main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8">
-
-    @if (session('success'))
-        <div class="mb-5 bg-velora-100 border border-velora-200/40 text-velora-200 px-4 py-3 rounded-xl text-sm font-medium flex items-center justify-between">
-            <span>{{ session('success') }}</span>
-            <button type="button" onclick="this.parentElement.remove()" class="font-bold cursor-pointer">&times;</button>
-        </div>
-    @endif
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div class="lg:col-span-8 flex flex-cols gap-6">
-            <div class="grid grid-cols-1 sm:grid-cols3 gap-4 sm:gap-5">
-                <div class="bg-velora-200 text-white rounded-xl p-5 min-h-[135px] flex-col items-center justify-center text-center shadow-sm hover:brightness-95 transition">
-                    <p class="text-sm font-semibold leading-snug">Tanaman yang ditanam</p>
-                    <p class="text-2xk sm:text-3xl font-bold mt-2">{{ $stats['tanaman']??0 }}</p>
-                    <span class="text-xs text-velora-100 mt-1">Jenis / Blok</span>
-                </div>
-
-                <div class="bg-velora-200 text-white rounded-xl p-5 min-h-[135]">
-                    <p class="text-sm font-semibold leading-snug">Kompos yang diproses</p>
-                    <p class="text-2xk sm:text-3xl font-bold mt-2">{{ $stats['kompos']??0 }}</p>
-                    <span class="text-xs text-velora-100 mt-1">Total batch</span>
-                </div>
-
-                <div class="bg-velora-200 text-white rounded-xl p-5 min-h-[135]">
-                    <p class="text-sm font-semibold leading-snug">Estimasi panen</p>
-                    <p class="text-2xk sm:text-3xl font-bold mt-2">{{ $stats['estimasi_panen']??0 }}</p>
-                    <span class="text-xs text-velora-100 mt-1">Perkiraan terdekat</span>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-</main>
->>>>>>> 72454fc41218590ac56cd9223de523023e2b7dbb
 
 </body>
 </html>
