@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -13,7 +12,7 @@
 
 <body class="font-sans">
 
-    <div class="min-h-screen lg:h-screen flex flex-col lg:flex-row">
+    <div class="min-h-screen lg:min-h-screen flex flex-col lg:flex-row">
 
         <div class="w-full lg:w-2/5 min-h-[220px] lg:min-h-screen bg-velora-100 flex items-center justify-center border-r-2 border-black">
             <img
@@ -26,14 +25,14 @@
         <div class="w-full lg:w-3/5 lg:h-screen bg-velora-50 flex items-center justify-center px-6 py-4">
             <div class="w-full max-w-md">
 
-                <form>
-
+                <form method="POST" action='/register'>
+                    @csrf
                     <div class="grid grid-cols-2 gap-5 mb-3">
                         <div>
                             <label class="block mb-1 text-sm font-semibold">Nama Petani</label>
                             <input
                                 type="text"
-                                name="petani_name"
+                                name="name"
                                 class="w-full border border-gray-800 rounded-lg px-3 py-2 text-sm"
                             >
                         </div>
@@ -81,14 +80,13 @@
                         <input
                             type="text"
                             name="tanaman"
-                            placeholder="Tomat"
                             class="w-full border border-gray-800 rounded-lg px-3 py-2 text-sm"
                         >
                     </div>
 
                     <button
                         type="submit"
-                        class="w-full bg-velora-500 text-velora-50 text-lg py-2 font-semibold rounded-lg hover:bg-velora-700 hover:scale-95 transition duration-200"
+                        class="w-full bg-velora-200 text-velora-50 text-lg py-2 font-semibold rounded-lg hover:bg-velora-700 hover:scale-95 transition duration-200"
                     >
                         Register
                     </button>
