@@ -13,3 +13,25 @@
         "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
         "Noto Color Emoji";
 }
+
+.mySwiper {
+    @apply w-full pb-10;
+}
+
+.mySwiper .swiper-button-next,
+.mySwiper .swiper-button-prev {
+    @apply text-white;
+}
+
+.mySwiper .swiper-button-next::after,
+.mySwiper .swiper-button-prev::after {
+    @apply text-2xl font-bold;
+}
+
+.mySwiper .swiper-pagination-bullet {
+    @apply bg-white opacity-40;
+}
+
+.mySwiper .swiper-pagination-bullet-active {
+    @apply bg-white opacity-100;
+}
