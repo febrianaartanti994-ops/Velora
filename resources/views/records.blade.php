@@ -59,9 +59,21 @@
         <div class="lg:col-span-8 flex flex-cols gap-6">
             <div class="grid grid-cols-1 sm:grid-cols3 gap-4 sm:gap-5">
                 <div class="bg-velora-200 text-white rounded-xl p-5 min-h-[135px] flex-col items-center justify-center text-center shadow-sm hover:brightness-95 transition">
-                    <p class="text-sm font-semibold leading-snug">Tanaman yanf ditanam</p>
+                    <p class="text-sm font-semibold leading-snug">Tanaman yang ditanam</p>
                     <p class="text-2xk sm:text-3xl font-bold mt-2">{{ $stats['tanaman']??0 }}</p>
-                    <span class="text-xs text-velora-100 mt-1"></span>
+                    <span class="text-xs text-velora-100 mt-1">Jenis / Blok</span>
+                </div>
+
+                <div class="bg-velora-200 text-white rounded-xl p-5 min-h-[135]">
+                    <p class="text-sm font-semibold leading-snug">Kompos yang diproses</p>
+                    <p class="text-2xk sm:text-3xl font-bold mt-2">{{ $stats['kompos']??0 }}</p>
+                    <span class="text-xs text-velora-100 mt-1">Total batch</span>
+                </div>
+
+                <div class="bg-velora-200 text-white rounded-xl p-5 min-h-[135]">
+                    <p class="text-sm font-semibold leading-snug">Estimasi panen</p>
+                    <p class="text-2xk sm:text-3xl font-bold mt-2">{{ $stats['estimasi_panen']??0 }}</p>
+                    <span class="text-xs text-velora-100 mt-1">Perkiraan terdekat</span>
                 </div>
             </div>
         </div>
