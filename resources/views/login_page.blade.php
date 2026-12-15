@@ -12,7 +12,7 @@
 
 </head>
 
-<body>
+<body class="font-sans">
 
     <div class="min-h-screen flex flex-col lg:flex-row">
 
@@ -34,7 +34,8 @@
                     Selamat datang di Velora!
                 </h1>
 
-                <form>
+                <form method="POST" action="/masuk">
+                    @csrf
 
                     <div class="mb-4">
                         <label class="block mb-2 font-semibold">
@@ -43,7 +44,7 @@
 
                         <input
                             type="text"
-                            name="username_email"
+                            name="login"
                             placeholder="Xxxxx@gmail.com"
                             class="w-full border border-gray-800 rounded-xl px-6 py-3 focus:outline-none focus:ring-2 focus:ring-green-600"
                         >
