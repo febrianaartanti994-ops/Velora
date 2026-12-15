@@ -17,7 +17,6 @@ Route::view('/activity', 'activity')->name('activity');
 
 Route::get('/records', [RecordController::class, 'index'])->name('records');
 Route::post('/records', [RecordController::class, 'store'])->name('records.store');
-Route::get('/records/export', [RecordController::class, 'exportCsv'])->name('records.export');
 
 Route::view('/assistant', 'assistant')->name('assistant');
 Route::post('/assistant/send', [AssistantController::class, 'sendMessage'])->name('ai.send');

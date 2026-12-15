@@ -31,10 +31,6 @@
                 >
                 <span>Velora</span>
 
-            <a href="{{ route('dashboard') }}" class="text-xl sm:text-2xl font-bold tracking-wide hover:opacity-90 transition">
-                Velora
->>>>>>> 72454fc41218590ac56cd9223de523023e2b7dbb
-            </a>
 
             <div class="hidden md:flex items-center space-x-8 text-base font-medium">
                 <a href="{{ route('dashboard') }}" class="hover:text-velora-100 transition-colors">Dashboard</a>
@@ -98,12 +94,6 @@
                 </div>
 
                 <div class="bg-velora-200 text-white rounded-xl p-5 sm:p-6 flex-1 flex flex-col shadow-sm min-h-[340px]">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/15">
-                        <h2 class="text-lg sm:text-xl font-bold">Riwayat Catatan Kebun</h2>
-                        <a href="{{ route('records.export') }}" class="text-xs bg-velora-100 text-velora-200 font-semibold px-3 py-1.5 rounded-lg hover:opacity-90 active:scale-95 transition self-start sm:self-auto">
-                            Ekspor CSV
-                        </a>
-                    </div>
 
                     <div class="mt-4 space-y-3 flex-1 overflow-y-auto pr-1">
                         @forelse($records as $item)

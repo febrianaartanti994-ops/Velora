@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use Illuminate\Pagination\LengthAwarePaginator;
 use App\Services\SupabaseService;
 use Illuminate\Http\Request;
 
@@ -9,7 +9,7 @@ class RecordController extends Controller
 {
     public function __construct(protected SupabaseService $supabase) {}
 
-    public function index()
+    public function index(Request $request)
     {
         $raw = $this->supabase->get('garden_records', [
             'select'  => '*',
@@ -17,13 +17,27 @@ class RecordController extends Controller
             'order'   => 'tanggal_kegiatan.desc',
         ]);
 
-        $records = collect($raw)->map(fn ($item) => (object) $item);
+        $allRecords=collect($raw)->map(fn($item)=>(object)$item);
+        $perPage=10;
+        $currentPage = LengthAwarePaginator::resolveCurrentPage();
+        
+        $records = new LengthAwarePaginator(
+            $allRecords->forPage($currentPage, $perPage)->values(),
+            $allRecords->count(),
+            $perPage,
+            $currentPage,
+            [
+                'path'  => $request->url(),
+                'query' => $request->query(),
+            ]
+        );
 
         $stats = [
             'tanaman'        => $records->pluck('tanaman')->unique()->count(),
             'kompos'         => $records->filter(fn ($r) => str_contains(strtolower($r->jenis_kegiatan ?? ''), 'kompos'))->count() * 10,
-            'estimasi_panen' => '14 Hari Lagi',
+            'estimasi_panen' => '14',
         ];
+
 
         return view('records', compact('records', 'stats'));
     }
