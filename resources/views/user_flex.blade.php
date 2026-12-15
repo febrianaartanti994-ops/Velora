@@ -55,9 +55,11 @@
                         <button type="submit"
                             class="w-full rounded-sm bg-velora-500 py-1.5 text-sm font-semibold text-white hover:scale-95 transition duration-200 hover:bg-velora-700">
                             Simpan Perubahan
-                        </button>
+                        </button> </form>
 
-                        <button type="button"
+                        <form method="POST" action="{{ route('logout') }}" class="inline">
+                            @csrf
+                        <button type="submit"
                             class="mt-2 w-full rounded-sm bg-velora-500 py-1.5 text-sm font-semibold text-white hover:scale-95 transition duration-200 hover:bg-velora-700">
                             Logout
                         </button>
