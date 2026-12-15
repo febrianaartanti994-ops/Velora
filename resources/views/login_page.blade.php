@@ -34,7 +34,8 @@
                     Selamat datang di Velora!
                 </h1>
 
-                <form>
+                <form method="POST" action="{{ route('login.attempt') }}">
+                    @csrf
 
                     <div class="mb-4">
                         <label class="block mb-2 font-semibold">
@@ -44,7 +45,6 @@
                         <input
                             type="text"
                             name="username_email"
-                            placeholder="Xxxxx@gmail.com"
                             class="w-full border border-gray-800 rounded-xl px-6 py-3 focus:outline-none focus:ring-2 focus:ring-green-600"
                         >
                     </div>
@@ -57,14 +57,13 @@
                         <input
                             type="password"
                             name="password"
-                            placeholder="********"
                             class="w-full border border-gray-800 rounded-xl px-6 py-3 focus:outline-none focus:ring-2 focus:ring-green-600"
                         >
                     </div>
 
                     <button
                         type="submit"
-                        class="w-full bg-velora-500 text-velora-50 text-xl py-2 font-semibold rounded-xl hover:bg-velora-700 hover:scale-95 transition duration-200"
+                        class="w-full bg-velora-200 text-velora-50 text-xl py-2 font-semibold rounded-xl hover:bg-velora-700 hover:scale-95 transition duration-200"
                     >
                         Login
                     </button>
