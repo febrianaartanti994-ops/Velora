@@ -92,7 +92,7 @@
 
                     <button
                         type="submit"
-                        class="w-full bg-velora-500 text-velora-50 text-lg py-2 font-semibold rounded-lg hover:bg-velora-700 hover:scale-95 transition duration-200"
+                        class="w-full bg-velora-200 text-velora-50 text-lg py-2 font-semibold rounded-lg hover:bg-velora-200 hover:scale-95 transition duration-200"
                     >
                         Register
                     </button>
