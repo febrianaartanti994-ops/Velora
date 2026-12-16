@@ -20,12 +20,27 @@
 
 .mySwiper .swiper-button-next,
 .mySwiper .swiper-button-prev {
-    @apply text-white;
+    @apply text-white/90;
 }
 
 .mySwiper .swiper-button-next::after,
 .mySwiper .swiper-button-prev::after {
-    @apply text-2xl font-bold;
+    @apply text-lg font-bold sm:text-2xl;
+}
+
+.mySwiper .swiper-button-next {
+    right: 8px;
+}
+
+.mySwiper .swiper-button-prev {
+    left: 8px;
+}
+
+@media (max-width: 639px) {
+    .mySwiper .swiper-button-next,
+    .mySwiper .swiper-button-prev {
+        display: none;
+    }
 }
 
 .mySwiper .swiper-pagination-bullet {
