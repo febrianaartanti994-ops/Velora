@@ -35,3 +35,34 @@
 .mySwiper .swiper-pagination-bullet-active {
     @apply bg-white opacity-100;
 }
+
+.activity-calendar [data-activity="penyiraman"] {
+    --activity-color: #3f5256;
+}
+
+.activity-calendar [data-activity="pemupukan"] {
+    --activity-color: #4d3b27;
+}
+
+.activity-calendar [data-activity="panen tanaman"] {
+    --activity-color: #cfb084;
+}
+
+.activity-calendar [data-activity="panen kompos"] {
+    --activity-color: #52110f;
+}
+
+.activity-calendar .day-badge[data-activity]:not([data-activity=""]) {
+    border: 1px solid #fff;
+    color: #fff;
+    font-weight: 600;
+}
+
+.activity-calendar .day-badge[data-activity="penyiraman"],
+.activity-calendar .day-badge[data-activity="pemupukan"],
+.activity-calendar .day-badge[data-activity="panen tanaman"],
+.activity-calendar .day-badge[data-activity="panen kompos"],
+.activity-calendar .activity-legend-dot[data-activity] {
+    border: 2px solid var(--activity-color);
+    background-color: var(--activity-color);
+}

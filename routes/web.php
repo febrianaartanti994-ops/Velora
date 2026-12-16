@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AssistantController;
 use App\Http\Controllers\RecordController;
-
+use App\Http\Controllers\ActivityController;
 
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register']);
@@ -14,6 +14,10 @@ Route::post('/masuk', [AuthController::class, 'login'])->name('login.post');
 Route::middleware(['supabase.auth'])->group(function () {
 Route::view('/', 'dashboard')->name('dashboard');
 Route::view('/activity', 'activity')->name('activity');
+
+Route::get('/activity', [ActivityController::class, 'index'])->name('activity');
+Route::post('/activity', [ActivityController::class, 'store'])->name('activity.store');
+Route::patch('/activity/{id}/complete', [ActivityController::class, 'complete'])->name('activity.complete');
 
 Route::get('/records', [RecordController::class, 'index'])->name('records');
 Route::post('/records', [RecordController::class, 'store'])->name('records.store');

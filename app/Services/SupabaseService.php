@@ -35,4 +35,13 @@ class SupabaseService
 
         return $response->successful();
     }
+
+    public function update(string $table, array $filters, array $data): bool
+    {
+        $query = http_build_query($filters, '', '&', PHP_QUERY_RFC3986);
+        $url = "{$this->baseUrl}/{$table}".($query !== '' ? "?{$query}" : '');
+        $response = Http::withHeaders($this->header)->patch($url, $data);
+
+        return $response->successful();
+    }
 }
