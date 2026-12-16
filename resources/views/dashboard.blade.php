@@ -14,9 +14,14 @@
         <nav class="bg-velora-200 text-white px-4 sm:px-8 py-3.5 shadow-sm relative">
                 <div class="max-w-6xl mx-auto flex items-center justify-between">
 
-                    <a href="{{ route('dashboard') }}" class="text-xl sm:text-2xl font-bold tracking-wide hover:opacity-90 transition">
-                        Velora
-                    </a>
+                <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 text-xl sm:text-2xl font-bold tracking-wide hover:opacity-90 transition">
+                <img
+                src="{{ asset('images/velora_logo.png') }}"
+                alt="Logo Velora Greenhouse"
+                class="h-8 w-auto sm:h-9"
+                >
+                <span>Velora</span>
+               </a>
 
                     <div class="hidden md:flex items-center space-x-8 text-base font-medium">
                         <a href="{{ route('dashboard') }}" class="underline underline-offset-8 font-semibold">Dashboard</a>
