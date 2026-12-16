@@ -102,7 +102,13 @@ class ActivityController extends Controller
             ...$filters,
         ]);
 
-        return collect($rows)->map(fn (array $row): object => $this->mapSchedule($row));
+        if (!is_array($rows) || !array_is_list($rows)) {
+            return collect();
+        }
+
+        return collect($rows)
+            ->filter(fn ($row): bool => is_array($row))
+            ->map(fn (array $row): object => $this->mapSchedule($row));
     }
 
     private function mapSchedule(array $row): object
@@ -168,6 +174,7 @@ class ActivityController extends Controller
         return back()->with('success', 'Aktivitas ditandai selesai.');
     }
 
+
     private function updateHarvestedTarget(array $schedule): void
     {
         $target = match ($schedule['jenis_aktivitas']) {
@@ -196,4 +203,5 @@ class ActivityController extends Controller
             'updated_at' => now()->toDateTimeString(),
         ]);
     }
+
 }
