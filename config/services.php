@@ -6,6 +6,10 @@ return [
         'key' => env('SUPABASE_KEY'),
     ],
 
+    'n8n' => [
+        'chat_webhook_url' => env('N8N_CHAT_WEBHOOK_URL'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
