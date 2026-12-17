@@ -20,12 +20,27 @@
 
 .mySwiper .swiper-button-next,
 .mySwiper .swiper-button-prev {
-    @apply text-white;
+    @apply text-white/90;
 }
 
 .mySwiper .swiper-button-next::after,
 .mySwiper .swiper-button-prev::after {
-    @apply text-2xl font-bold;
+    @apply text-lg font-bold sm:text-2xl;
+}
+
+.mySwiper .swiper-button-next {
+    right: 8px;
+}
+
+.mySwiper .swiper-button-prev {
+    left: 8px;
+}
+
+@media (max-width: 639px) {
+    .mySwiper .swiper-button-next,
+    .mySwiper .swiper-button-prev {
+        display: none;
+    }
 }
 
 .mySwiper .swiper-pagination-bullet {
@@ -34,4 +49,35 @@
 
 .mySwiper .swiper-pagination-bullet-active {
     @apply bg-white opacity-100;
+}
+
+.activity-calendar [data-activity="penyiraman"] {
+    --activity-color: #3f5256;
+}
+
+.activity-calendar [data-activity="pemupukan"] {
+    --activity-color: #4d3b27;
+}
+
+.activity-calendar [data-activity="panen tanaman"] {
+    --activity-color: #cfb084;
+}
+
+.activity-calendar [data-activity="panen kompos"] {
+    --activity-color: #52110f;
+}
+
+.activity-calendar .day-badge[data-activity]:not([data-activity=""]) {
+    border: 1px solid #fff;
+    color: #fff;
+    font-weight: 600;
+}
+
+.activity-calendar .day-badge[data-activity="penyiraman"],
+.activity-calendar .day-badge[data-activity="pemupukan"],
+.activity-calendar .day-badge[data-activity="panen tanaman"],
+.activity-calendar .day-badge[data-activity="panen kompos"],
+.activity-calendar .activity-legend-dot[data-activity] {
+    border: 2px solid var(--activity-color);
+    background-color: var(--activity-color);
 }

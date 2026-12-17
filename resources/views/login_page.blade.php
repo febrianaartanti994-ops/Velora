@@ -12,11 +12,11 @@
 
 </head>
 
-<body>
+<body class="font-sans">
 
     <div class="min-h-screen flex flex-col lg:flex-row">
 
-        <div class="w-full lg:w-2/5 min-h-[220px] lg:min-h-screen bg-velora-100 flex items-center justify-center border-r-2 border-black">
+        <div class="w-full lg:w-2/5 min-h-[220px] lg:min-h-screen bg--velora-00 flex items-center justify-center border-r-2 bg-velora-200">
 
             <img
                 src="{{ asset('images/velora_logo.png') }}"
@@ -31,10 +31,17 @@
             <div class="w-full max-w-sm">
 
                 <h1 class="text-2xl font-bold text-center mb-9">
-                    Selamat datang di Velora!
+                    Selamat datang di Velora
                 </h1>
 
-                <form>
+                @if ($errors->any())
+                    <div class="mb-5 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl text-sm">
+                            @foreach ($errors->all() as $error) {{ $error }}@endforeach
+                    </div>
+                @endif
+
+                <form method="POST" action="/masuk">
+                    @csrf
 
                     <div class="mb-4">
                         <label class="block mb-2 font-semibold">
@@ -43,9 +50,9 @@
 
                         <input
                             type="text"
-                            name="username_email"
+                            name="login"
                             placeholder="Xxxxx@gmail.com"
-                            class="w-full border border-gray-800 rounded-xl px-6 py-3 focus:outline-none focus:ring-2 focus:ring-green-600"
+                            class="w-full border-2 border-velora-200 bg-velora-50 rounded-xl px-6 py-3 focus:outline-none focus:ring-2 focus:ring-green-600"
                         >
                     </div>
 
@@ -58,13 +65,13 @@
                             type="password"
                             name="password"
                             placeholder="********"
-                            class="w-full border border-gray-800 rounded-xl px-6 py-3 focus:outline-none focus:ring-2 focus:ring-green-600"
+                            class="w-full border-2 border-velora-200 bg-velora-50 rounded-xl px-6 py-3 focus:outline-none focus:ring-2 focus:ring-green-600"
                         >
                     </div>
 
                     <button
                         type="submit"
-                        class="w-full bg-velora-500 text-velora-50 text-xl py-2 font-semibold rounded-xl hover:bg-velora-700 hover:scale-95 transition duration-200"
+                        class="w-full bg-velora-200 text-velora-50 text-xl py-2 font-semibold rounded-xl hover:bg-velora-700 hover:scale-95 transition duration-200"
                     >
                         Login
                     </button>

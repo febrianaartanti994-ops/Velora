@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -26,14 +25,16 @@
         <div class="w-full lg:w-3/5 lg:h-screen bg-velora-50 flex items-center justify-center px-6 py-4">
             <div class="w-full max-w-md">
 
-                <form>
+                <form method="POST" action="/register">
+                    @csrf
 
                     <div class="grid grid-cols-2 gap-5 mb-3">
                         <div>
                             <label class="block mb-1 text-sm font-semibold">Nama Petani</label>
                             <input
                                 type="text"
-                                name="petani_name"
+                                name="name"
+                                placeholder="Budi"
                                 class="w-full border border-gray-800 rounded-lg px-3 py-2 text-sm"
                             >
                         </div>
@@ -43,6 +44,7 @@
                             <input
                                 type="text"
                                 name="username"
+                                placeholder="Budisipetani"
                                 class="w-full border border-gray-800 rounded-lg px-3 py-2 text-sm"
                             >
                         </div>
@@ -53,6 +55,7 @@
                         <input
                             type="email"
                             name="email"
+                            placeholder="Xxxx@gmail.com"
                             class="w-full border border-gray-800 rounded-lg px-3 py-2 text-sm"
                         >
                     </div>
@@ -62,6 +65,7 @@
                         <input
                             type="password"
                             name="password"
+                            placeholder="********"
                             class="w-full border border-gray-800 rounded-lg px-3 py-2 text-sm"
                         >
                     </div>
@@ -88,7 +92,7 @@
 
                     <button
                         type="submit"
-                        class="w-full bg-velora-500 text-velora-50 text-lg py-2 font-semibold rounded-lg hover:bg-velora-700 hover:scale-95 transition duration-200"
+                        class="w-full bg-velora-200 text-velora-50 text-lg py-2 font-semibold rounded-lg hover:bg-velora-200 hover:scale-95 transition duration-200"
                     >
                         Register
                     </button>
