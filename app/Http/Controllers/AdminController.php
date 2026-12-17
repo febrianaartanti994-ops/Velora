@@ -8,6 +8,10 @@ use Illuminate\Routing\Controller;
 
 class AdminController extends Controller {
     public function index(Request $request){
+        if(session('role') !== 'admin'){
+            return redirect()->route('dashboard')->withErrors(['access' => 'Akses khusus admin.']);
+        }
+
         $totalUser = User::count();
         
         $userAktif = User::where('status', true)->count();
