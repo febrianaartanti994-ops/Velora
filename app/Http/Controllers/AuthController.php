@@ -34,6 +34,7 @@ class AuthController extends Controller{
             'lokasi'     => $data['lokasi'] ?? null,
             'created_at' => now()->toDateTimeString(),
             'status'     => 'active',
+            'role'       => 'user',
         ];
 
         $inserted = $this->supabase->insert('users', $userData);
@@ -56,7 +57,10 @@ class AuthController extends Controller{
             ]);
         }
 
-        session(['user_id' => $user['id']]);
+        session([
+            'user_id' => $user['id'],
+            'role'    => 'user',
+        ]);
 
         return redirect()->route('dashboard')->with('success', 'Berhasil mendaftar, selamat datang!');
     }
@@ -81,7 +85,16 @@ class AuthController extends Controller{
         }
 
         $request->session()->regenerate();
-        session(['user_id' => $user['id']]);
+
+        $role = $user['role'] ?? 'user';
+        session([
+            'user_id' => $user['id'],
+            'role'    => $role,
+        ]);
+
+        if($role === 'admin'){
+            return redirect()->route('adminPage')->with('success', 'Selamat datang, Admin!');
+        }
 
         return redirect()->route('dashboard')->with('success', 'Berhasil masuk, selamat datang kembali!');
     }
