@@ -23,7 +23,6 @@
 
             <div class="hidden md:flex items-center space-x-8 text-base font-medium">
                 <a href="{{ route('dashboard') }}" class="hover:text-velora-100 transition-colors">Dashboard</a>
-                <a href="{{ route('activity') }}" class="hover:text-velora-100 transition-colors">User Management</a>
             </div>
 
              <button type="button" id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg hover:bg-white/15 active:scale-95 transition cursor-pointer">
